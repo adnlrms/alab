@@ -1,5 +1,5 @@
 # ALAB Heat Index Checker
-**ALAB = Awareness and Localized Alerts for Heat**
+**ALAB = Awareness, Localized Alerts & Briefings**
 
 An installable web app (PWA) that monitors heat live and recommends the 4H learning continuity level (Hayo, Hinay, Hinga, Hinto) under **DepEd Memorandum No. 064, s. 2026**, *Anticipatory Action, Preparedness, and Protective Measures for the 2026–2027 Super El Niño*.
 

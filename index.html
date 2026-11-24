@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ALAB: Awareness and Localized Alerts for Heat</title>
-<meta name="description" content="ALAB (Awareness and Localized Alerts for Heat): live heat index and 4H class decision aid based on DepEd Memorandum No. 064, s. 2026.">
+<title>ALAB: Awareness, Localized Alerts &amp; Briefings</title>
+<meta name="description" content="ALAB (Awareness, Localized Alerts &amp; Briefings): live heat index and 4H class decision aid based on DepEd Memorandum No. 064, s. 2026.">
 <meta name="theme-color" content="#1c2754">
 <meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
@@ -214,7 +214,7 @@ table.t th{font-size:11.5px;color:var(--muted);text-transform:uppercase}
   <div class="start" id="start">
     <img src="icons/logo-360.webp" width="360" height="360" alt="ALAB Heat Index Checker">
     <h2>Check the heat. Get the 4H call.</h2>
-    <p class="acronym"><b>A</b>wareness and <b>L</b>ocalized <b>A</b>lerts for <b>H</b>eat</p>
+    <p class="acronym"><b>A</b>wareness, <b>L</b>ocalized <b>A</b>lerts &amp; <b>B</b>riefings</p>
     <p>For DepEd schools under Memorandum No. 064, s. 2026. Works on any phone, tablet or laptop.</p>
     <ul>
       <li>Finds where you are (GPS, Wi-Fi or network)</li>
@@ -345,7 +345,7 @@ table.t th{font-size:11.5px;color:var(--muted);text-transform:uppercase}
     <p><b>Classroom:</b> each thermometer reading records how much hotter or more humid the room is than outside. The latest readings for that room (weighted toward the newest) are added to the live outdoor value until the end of the day.</p>
     <p><b>Heat index:</b> NOAA/NWS equation (the basis of the PAGASA chart). Room readings are rounded per Annex B. Values can differ from the printed chart by about ±1 °C, so values near a threshold are flagged. Data stays on this device.</p>
   </details>
-  <p style="font-size:11.5px;color:var(--muted);margin-top:12px"><b>ALAB</b>: Awareness and Localized Alerts for Heat · Heat Index Checker · v5</p>
+  <p style="font-size:11.5px;color:var(--muted);margin-top:12px"><b>ALAB</b>: Awareness, Localized Alerts &amp; Briefings · Heat Index Checker · v11</p>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -381,7 +381,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 var S={get:function(k,d){try{var v=localStorage.getItem("alab."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("alab."+k,JSON.stringify(v))}catch(e){}}};
 var conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
 var autoSaver=!!(conn&&(conn.saveData||/(^|-)2g/.test(conn.effectiveType||"")));
-var cfg=Object.assign({relay:"https://alab-relay.agnor-lrmc.workers.dev",started:false,school:"",schoolId:"",useGps:true,lat:null,lon:null,place:"",wake:false,alerts:true,room:"",saver:autoSaver},S.get("cfg",{}));
+var cfg=Object.assign({relay:"",started:false,school:"",schoolId:"",useGps:true,lat:null,lon:null,place:"",wake:false,alerts:true,room:"",saver:autoSaver},S.get("cfg",{}));
 var readings=S.get("readings",[]);
 var model=S.get("model",null), obsList=[], pos=null, placeName=S.get("placeName",""), geoAt=null;
 var calibs=S.get("calibs",[]);   // [{date,dT,dTd,room,at}]

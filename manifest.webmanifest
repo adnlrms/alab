@@ -2,7 +2,7 @@
   "id": "./",
   "name": "ALAB Heat Index Checker",
   "short_name": "ALAB",
-  "description": "ALAB: Awareness and Localized Alerts for Heat. Live heat index and 4H class decision aid (DepEd Memorandum No. 064, s. 2026).",
+  "description": "ALAB: Awareness, Localized Alerts & Briefings. Live heat index and 4H class decision aid (DepEd Memorandum No. 064, s. 2026).",
   "lang": "en-PH",
   "start_url": "./",
   "scope": "./",

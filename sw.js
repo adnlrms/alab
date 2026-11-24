@@ -1,5 +1,5 @@
 // ALAB Heat Index Checker service worker: offline app shell, fast start.
-const CACHE = "alab-v11";
+const CACHE = "alab-v12";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/mark-96.webp", "icons/logo-360.webp",
   "icons/icon-192.png", "icons/icon-512.png", "icons/favicon-32.png", "icons/favicon-48.png", "icons/apple-touch-icon.png", "lib/geotiff.min.js", "live.js"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
