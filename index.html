@@ -269,7 +269,7 @@ table.t th{font-size:11.5px;color:var(--muted);text-transform:uppercase}
         <button class="btn" id="saveBtn">Save this reading</button>
         <button class="btn sec" id="openLog">Log · <span id="logCount">0</span> today</button>
       </div>
-      <p class="foot">Decision aid only. The school head decides the level, coordinating with the SDS for school-level suspension (Sec. 5.2.2). Extreme heat does not automatically suspend classes (par. 6). Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> · station data via <a href="https://mesonet.agron.iastate.edu/" target="_blank" rel="noopener">Iowa Environmental Mesonet</a> · cross-check with <a href="https://www.pagasa.dost.gov.ph/weather/heat-index" target="_blank" rel="noopener">PAGASA</a>.</p>
+      <p class="foot">Decision aid only. The school head decides the level, coordinating with the SDS for school-level suspension (Sec. 5.2.2). Extreme heat does not automatically suspend classes (par. 6). For a school-level (granular) suspension, submit Annex A under EO No. 130 and JMC No. 01, s. 2026. Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> · station data via <a href="https://mesonet.agron.iastate.edu/" target="_blank" rel="noopener">Iowa Environmental Mesonet</a> · cross-check with <a href="https://www.pagasa.dost.gov.ph/weather/heat-index" target="_blank" rel="noopener">PAGASA</a>.</p>
     </div>
   </div>
 </div>
@@ -1061,5 +1061,7 @@ $("#startManual").onclick=function(e){e.preventDefault();cfg.useGps=false;S.set(
 if(cfg.started) launch(); else $("#start").classList.add("show");
 </script>
 <script src="live.js"></script>
+<script src="weather.js"></script>
+<script src="annex.js"></script>
 </body>
 </html>

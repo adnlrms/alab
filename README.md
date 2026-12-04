@@ -119,7 +119,7 @@ Teachers and school heads can choose to share their **live location and heat ind
 
 **Teachers:** in ALAB, tap the **Live map** chip under the location (or Settings → Division live map → Set up), read the notice, enter the join code, school, school ID, district and role (name is optional), tick the agreement, and tap **Agree & start sharing**. The chip shows *sharing*, *waiting to send* (thermometer readings saved offline are sent when the connection returns), or the problem. The relay link must be set in Settings first; to save every user that step, put your relay link in `index.html` where it says `relay:""`.
 
-**Admins:** open `https://adnlrms.github.io/alab/admin.html`, paste the relay link and the admin passcode. The passcode stays only in that browser tab and is cleared by **Lock** or by closing the tab.
+**Admins:** open `https://adnlrms.github.io/alab/admin/`, paste the relay link and the admin passcode. The passcode stays only in that browser tab and is cleared by **Lock** or by closing the tab.
 - **Live map:** markers coloured by 4H level (grey = no update for 10+ minutes), counts per level, filters by district, level or school, and a list sorted by heat index. Refreshes every minute.
 - **Records & reports:** choose a date range (up to 366 days per report) or a preset (Today, Last 7 days, Hot season Mar–May, School year…). You get the daily highest heat index chart, daily maximum per school, and the schools with the most Hinto days. **Compare with past 2 years** overlays the same dates from the two previous years.
 - **Downloads:** **Excel report** (sheets: Summary, Daily by school, Schools, Division daily max, Year comparison, All readings, Live users), **CSV** of all readings, and **Print / save as PDF**.
@@ -127,3 +127,44 @@ Teachers and school heads can choose to share their **live location and heat ind
 **Free-plan capacity:** D1 allows 100,000 writes and 5 million reads a day and 5 GB of storage. A teacher with ALAB open all school day writes about 100 live updates a day, so about 800 devices sharing all day fit in the free plan. Three years of records for a division are well under 1 GB.
 
 Map tiles: © OpenStreetMap contributors. Libraries in `lib/`: Leaflet (BSD-2), SheetJS Community Edition (Apache-2.0).
+
+
+## Weather tab: rain, thunderstorms, wind and tropical cyclones
+A separate **Weather** tab, next to **Heat index**, so the two are never mixed up. It uses its own blue and purple colors and never uses the 4H levels. Nothing on this tab is recorded or sent to the Division server.
+
+- **Forecast for the school day (6 AM–6 PM), today and tomorrow:** rain per hour in mm and chance of rain, shaded with PAGASA's rain terms (light, moderate, heavy, intense, torrential), thunderstorm risk, and gusts of 39 km/h or more. Plus a 7-day outlook. Source: Open-Meteo (weather models including ECMWF), updated every 30 minutes.
+- **Tropical cyclone watch:** active cyclones from GDACS (UN/European Commission), with distance and direction from you and whether the cyclone is inside the Philippine Area of Responsibility (PAR). Checked every hour.
+- **Official status, set by the school head:** after checking PAGASA and the LGU, tap **Update status** and set the school's levels (kindergarten, elementary, secondary, integrated, ALS), whether the school is in a storm-surge-prone coastal area, and what applies to your area: wind signal (TCWS No. 1–5), rainfall warning, storm surge warning, flood advisory, thunderstorm advisory, or an LCE declaration. ALAB shows, level by level, what **EO No. 130, s. 2026** and **JMC No. 01, s. 2026** say: automatic suspension, wait for the LCE, or the school-level (granular) route with SDS concurrence and Annex A. It stays on that device only and clears itself after 12 hours.
+- **Live weather map:** animated rain and thunder, live radar, and wind gusts from Windy.com, centered on your location.
+- **PAGASA links:** your regional forecast and advisories, the Tropical Cyclone Bulletin, the Weather Advisory and flood information.
+- **Weather alerts (separate from heat alerts):** "ALAB Weather" notifications when thunderstorms or heavy rain are likely within 3 hours, a cyclone in the PAR is within 1,000 km, or a status that suspends classes for your school has been set. Turn them off in Settings → *Weather alerts*. When an alert is active, a small banner also appears on the Heat index tab.
+
+**The forecast is for awareness only.** Under EO No. 130 and JMC No. 01, s. 2026, classes are suspended automatically only by PAGASA issuances for your area: **Signal No. 1** for CDCs, preschool and kindergarten; **Signal No. 2 or higher** and **Orange or Red Rainfall Warnings** for kindergarten, elementary, secondary and ALS; and **Orange or Red Storm Surge Warnings** for schools in storm-surge-prone coastal areas. Under a Yellow Rainfall Warning, Flood Advisory or Yellow Storm Surge Warning, the LCE decides. Otherwise the school head may declare a granular suspension with the SDS's concurrence, using Annex A.
+
+If the school's network blocks `www.gdacs.org`, the cyclone watch is read through your ALAB relay instead. Paste the updated `pagasa-relay/worker.js` (v4) into Cloudflare and deploy. Data: Open-Meteo.com (CC BY 4.0), GDACS, Windy.com.
+
+
+## Installing ALAB Admin as an app
+ALAB Admin is its own installable app (separate from the teachers' ALAB app, with an **ADMIN** icon). Address: `https://adnlrms.github.io/alab/admin/`. The old `admin.html` link still works and forwards there.
+- **Windows / Mac / Chromebook (Chrome or Edge):** open the address, then click **Install app** at the top of the page, or the install icon in the address bar. It opens in its own window and appears in the Start menu or Dock.
+- **Android (Chrome):** tap **Install app** on the page, or ⋮ → **Install app** / **Add to Home screen**.
+- **iPhone / iPad (Safari):** tap Share → **Add to Home Screen**. The page shows this tip.
+- Long-press (or right-click) the icon for the **Live map** and **Records & reports** shortcuts.
+
+The admin passcode is still asked each time the app is opened. Closing the app or pressing **Lock** signs you out. The admin app needs internet to show data; offline it opens to the sign-in screen only.
+
+
+## Annex A generator (Documented Site-Specific Risk Assessment)
+For a school-level (granular) suspension or resumption under **EO No. 130, s. 2026** and **JMC No. 01, s. 2026** (items 12, 13 and 17), ALAB fills in the **Annex "A"** template from the readings already on the device.
+- **Open it:** Heat index tab → **Prepare Annex A (school-level suspension)**; Log → **Prepare Annex A from today's readings**; or Weather tab → **Prepare Annex A** (shown when there is no automatic suspension, or for resumption after an LCE suspension).
+- **Filled in automatically:**
+  - school name and ID, and the proposed effective time and duration
+  - the hazard type
+  - the basis, written from today's classroom thermometer readings (4H level per **DepEd Memorandum No. 064, s. 2026**), the triangulated heat index and its sources, and the PAGASA value; for weather, the official status, forecast and cyclone watch
+  - the affected rooms (those at Hinga or Hinto)
+  - the recommended actions and the attachment checkboxes
+- **You add:** the school head, address, contact, SDS and LGU focal persons, and the learner and personnel counts (remembered for next time). Also add site observations, especially safe access to and from the school.
+- **Preview & print:** a 3-page A4 document: the two Annex A pages in the JMC layout with signature and concurrence boxes, plus an **ALAB Readings Log** attachment. Print it, or choose *Save as PDF*, sign it, and send it to the SDS and LGU focal persons. If there is no reply within 1 hour, the school may proceed (JMC item 16.4).
+- Nothing is sent anywhere; the form is made on the device.
+
+Heat index decisions in ALAB follow **DepEd Memorandum No. 064, s. 2026** (4H). Suspension and resumption procedures follow **EO No. 130, s. 2026** and **JMC No. 01, s. 2026**.
