@@ -228,7 +228,7 @@ function logPage(){
 }
 
 /* ---------- entry point on the Heat tab and in the Log ---------- */
-var acts=q(".actions"); if(acts){ var b=document.createElement("button"); b.className="btn sec"; b.id="annexHeat"; b.style.gridColumn="1/-1"; b.textContent="Prepare Annex A (school-level suspension)"; acts.appendChild(b);
+var acts=q(".actions"); if(acts){ var b=document.createElement("button"); b.className="btn sec"; b.id="annexHeat"; b.textContent="Annex A";b.title="Prepare Annex A for a school-level suspension"; acts.appendChild(b);
   b.onclick=function(){ var t=tri(); open({hazard:"heat",action:"suspension"}); }; }
 var cd=q("#copyDay"); if(cd&&cd.parentNode){ var b2=document.createElement("button"); b2.className="btn sec"; b2.style.cssText="width:100%;margin-top:8px"; b2.textContent="Prepare Annex A from today's readings"; cd.parentNode.insertAdjacentElement("afterend",b2); b2.onclick=function(){closeSheets();setTimeout(function(){open({hazard:"heat"});},250);}; }
 addEventListener("afterprint",function(){});

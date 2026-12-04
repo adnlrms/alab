@@ -168,3 +168,14 @@ For a school-level (granular) suspension or resumption under **EO No. 130, s. 20
 - Nothing is sent anywhere; the form is made on the device.
 
 Heat index decisions in ALAB follow **DepEd Memorandum No. 064, s. 2026** (4H). Suspension and resumption procedures follow **EO No. 130, s. 2026** and **JMC No. 01, s. 2026**.
+
+
+## Heat tab layout (v17): "Today's decision"
+The Heat tab now shows the decision first and keeps the technical details one tap away:
+1. **The decision:** 4H level, heat index, what to do, and **one plain-language line** saying what the number is based on (your classroom thermometer, or outdoor weather and whether stations and forecasts agree).
+2. **Add classroom reading:** the main button.
+3. **Today's classroom readings (DM 064):** a checklist for **8:00 AM, 12:00 NN and 2:00 PM**, showing the heat index and 4H level of each reading, or *Reading due* / *Later* / *No reading*. Tap a slot to add a reading or open the log.
+4. **Today, hour by hour**, then **Log** and **Annex A**.
+5. **Details** (tap to open): how the number was decided, accuracy, *Show the heat index from* (triangulated / outdoor only / enter reading), temperature, humidity, PAGASA category, refresh, and *Save the current value to the log*.
+
+Details starts closed on phones and open on laptops and desktops; each device remembers your last choice. Calculations and decision rules are unchanged. See `docs/compatibility.md` for the devices tested.

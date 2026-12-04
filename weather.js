@@ -253,7 +253,7 @@ function refresh(force){
   if(force||!W.tc||Date.now()-W.tc.at>TC_REFRESH) loadTc();
 }
 function parseFc(j,p){
-  var H=j.hourly||{},D=j.daily||{},hrs=(H.time||[]).map(function(t,i){return {time:t,mm:+(H.precipitation[i]||0),prob:H.precipitation_probability?+(H.precipitation_probability[i]||0):null,code:+(H.weather_code[i]||0),gust:+(H.wind_gusts_10m[i]||0),wind:H.wind_speed_10m?+(H.wind_speed_10m[i]||0):0,cape:H.cape?+(H.cape[i]||0):0};});
+  var H=j.hourly||{},D=j.daily||{}; ["precipitation","weather_code","wind_gusts_10m"].forEach(function(k){H[k]=H[k]||[];}); ["weather_code","precipitation_sum","wind_gusts_10m_max"].forEach(function(k){D[k]=D[k]||[];}); var hrs=(H.time||[]).map(function(t,i){return {time:t,mm:+(H.precipitation[i]||0),prob:H.precipitation_probability?+(H.precipitation_probability[i]||0):null,code:+(H.weather_code[i]||0),gust:+(H.wind_gusts_10m[i]||0),wind:H.wind_speed_10m?+(H.wind_speed_10m[i]||0):0,cape:H.cape?+(H.cape[i]||0):0};});
   var days=(D.time||[]).map(function(t,i){return {date:t,code:+D.weather_code[i],sum:+(D.precipitation_sum[i]||0),prob:D.precipitation_probability_max?+(D.precipitation_probability_max[i]||0):null,hours:D.precipitation_hours?+(D.precipitation_hours[i]||0):null,gust:+(D.wind_gusts_10m_max[i]||0)};});
   return {at:Date.now(),lat:p.lat,lon:p.lon,hours:hrs,days:days};
 }

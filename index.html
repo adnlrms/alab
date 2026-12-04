@@ -201,6 +201,36 @@ table.t td,table.t th{padding:6px 4px;border-bottom:1px solid var(--line);text-a
 table.t th{font-size:11.5px;color:var(--muted);text-transform:uppercase}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;opacity:0;transition:.2s;pointer-events:none;z-index:30;max-width:92vw}
 .toast.show{opacity:1;transform:translateX(-50%)}
+
+/* v17: Today's decision layout */
+.trust{display:flex;align-items:center;gap:8px;width:100%;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13.5px;line-height:1.35;text-align:left;color:var(--ink)}
+.trust .tdot{width:10px;height:10px;border-radius:50%;flex:none;background:#9aa0a6}
+.trust[data-k=good] .tdot{background:#2e9d57}.trust[data-k=warn] .tdot{background:#e8a317}.trust[data-k=bad] .tdot{background:#c4120f}
+.trust .ti{margin-left:auto;flex:none;font-size:12px;font-weight:800;color:var(--blue2);padding-left:6px}
+.addr{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;min-height:56px}
+.addr svg{width:24px;height:24px;flex:none}
+.today h2 .memo{font-size:10.5px;letter-spacing:.06em;background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:84px;border:1.5px solid var(--line);border-radius:14px;padding:9px 4px;background:var(--card);color:var(--ink);font-size:12.5px;text-align:center}
+.slot .t{font-weight:800;font-size:13px}.slot .v{font-size:22px;font-weight:900;line-height:1.1}.slot .s{font-size:11.5px;color:var(--muted);font-weight:700}
+.slot.done{border-color:transparent;color:#fff}.slot.done .s{color:rgba(255,255,255,.9)}
+.slot.done.hayo{background:#2e9d57}.slot.done.hinay{background:#f2b200;color:#2b2100}.slot.done.hinay .s{color:#3a2e00}.slot.done.hinga{background:#fe7902}.slot.done.hinto{background:#c4120f}
+.slot.due{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange) inset}.slot.due .v{color:var(--red)}
+.slot.missed .v{color:var(--muted)}
+.slotnote{font-size:12.5px;color:var(--ink2);margin-top:8px;line-height:1.4}
+.more{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 12px}
+.more>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:13px 2px;font-weight:800;font-size:14.5px;min-height:44px}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:"›";margin-left:auto;font-size:20px;line-height:1;color:var(--muted);transform:rotate(90deg);transition:transform .2s}
+.more[open]>summary::after{transform:rotate(-90deg)}
+.more>summary small{font-weight:600;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.more[open]{padding-bottom:12px}
+.more .note{text-align:left;margin-top:0}
+.dlab{font-size:12px;font-weight:800;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em;margin:14px 2px -4px}
+.more .foot{text-align:left}
+@media (max-width:359px){.slot .v{font-size:19px}.slot{min-height:76px}.more>summary small{display:none}}
+@media (min-width:900px){.colB .card:first-child{margin-top:0}.colB .hours{flex-wrap:wrap;overflow:visible}}
+@media (prefers-reduced-motion:reduce){.more>summary::after{transition:none}}
 </style>
 </head>
 <body data-l="none">
@@ -242,40 +272,49 @@ table.t th{font-size:11.5px;color:var(--muted);text-transform:uppercase}
         <div class="say" id="say"></div>
         <div class="chips" id="chips"></div>
         <span class="warn" id="warn" hidden></span>
-        <div class="note" id="basis"></div>
-        <div class="tri" id="tri" hidden></div>
-        <button class="acc-btn" id="accBtn" data-q="0"><span class="bars"><i></i><i></i><i></i></span><span id="accText">Accuracy: checking…</span><span class="chev">›</span></button>
+        <button class="trust" id="trust" data-k="wait" aria-controls="details"><span class="tdot" aria-hidden="true"></span><span id="trustTxt">Checking the sources…</span><span class="ti" aria-hidden="true">Details</span></button>
+      </div>
+      <button class="btn big addr" id="addReadingBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 14.8V4a2 2 0 1 0-4 0v10.8a4 4 0 1 0 4 0z"/><path d="M12 9v6"/></svg>Add classroom reading</button>
+      <div class="card today">
+        <h2>Today's classroom readings <span class="memo">DM 064</span></h2>
+        <div class="slots" id="slots"></div>
+        <div class="slotnote" id="slotNote"></div>
       </div>
     </div>
 
     <div class="colB">
-      <div class="src" id="src">
-        <button data-s="tri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L3 20h18z"/><circle cx="12" cy="3.5" r="1.6"/><circle cx="3.5" cy="19.5" r="1.6"/><circle cx="20.5" cy="19.5" r="1.6"/><circle cx="12" cy="14" r="1.8"/></svg>Triangulated<small id="triSub">class + station + models</small></button>
-        <button data-s="outdoor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Outdoor only<small>live, corrected</small></button>
-        <button data-s="manual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg>Enter reading<small>from thermometer</small></button>
-      </div>
-      <div class="stats">
-        <div class="stat"><div class="k">Temperature</div><div class="v" id="sT">--</div></div>
-        <div class="stat"><div class="k">Humidity</div><div class="v" id="sRH">--</div></div>
-        <div class="stat"><div class="k">PAGASA</div><div class="v" id="sCat" style="font-size:14px;padding-top:6px">--</div></div>
-      </div>
-      <div class="upd"><span id="upd">—</span><button id="refresh">Refresh now</button></div>
       <div class="card">
         <h2>Today, hour by hour · tap an hour</h2>
         <div class="hours" id="hours"></div>
         <div class="hourinfo" id="hourInfo"></div>
       </div>
       <div class="actions">
-        <button class="btn" id="saveBtn">Save this reading</button>
         <button class="btn sec" id="openLog">Log · <span id="logCount">0</span> today</button>
       </div>
-      <p class="foot">Decision aid only. The school head decides the level, coordinating with the SDS for school-level suspension (Sec. 5.2.2). Extreme heat does not automatically suspend classes (par. 6). For a school-level (granular) suspension, submit Annex A under EO No. 130 and JMC No. 01, s. 2026. Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> · station data via <a href="https://mesonet.agron.iastate.edu/" target="_blank" rel="noopener">Iowa Environmental Mesonet</a> · cross-check with <a href="https://www.pagasa.dost.gov.ph/weather/heat-index" target="_blank" rel="noopener">PAGASA</a>.</p>
+      <details class="more" id="details">
+        <summary><span>Details</span><small>sources, temperature, PAGASA, accuracy</small></summary>
+        <div class="note" id="basis"></div>
+        <div class="tri" id="tri" hidden></div>
+        <button class="acc-btn" id="accBtn" data-q="0"><span class="bars"><i></i><i></i><i></i></span><span id="accText">Accuracy: checking…</span><span class="chev">›</span></button>
+        <div class="dlab">Show the heat index from</div>
+        <div class="src" id="src">
+        <button data-s="tri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L3 20h18z"/><circle cx="12" cy="3.5" r="1.6"/><circle cx="3.5" cy="19.5" r="1.6"/><circle cx="20.5" cy="19.5" r="1.6"/><circle cx="12" cy="14" r="1.8"/></svg>Triangulated<small id="triSub">class + station + models</small></button>
+        <button data-s="outdoor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Outdoor only<small>live, corrected</small></button>
+        <button data-s="manual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg>Enter reading<small>from thermometer</small></button>
+      </div>
+        <div class="stats">
+        <div class="stat"><div class="k">Temperature</div><div class="v" id="sT">--</div></div>
+        <div class="stat"><div class="k">Humidity</div><div class="v" id="sRH">--</div></div>
+        <div class="stat"><div class="k">PAGASA</div><div class="v" id="sCat" style="font-size:14px;padding-top:6px">--</div></div>
+      </div>
+        <div class="upd"><span id="upd">—</span><button id="refresh">Refresh now</button></div>
+        <button class="btn sec" id="saveBtn" style="width:100%;margin-top:10px">Save the current value to the log</button>
+        <p class="foot">Decision aid only. The school head decides the level, coordinating with the SDS for school-level suspension (Sec. 5.2.2). Extreme heat does not automatically suspend classes (par. 6). For a school-level (granular) suspension, submit Annex A under EO No. 130 and JMC No. 01, s. 2026. Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> · station data via <a href="https://mesonet.agron.iastate.edu/" target="_blank" rel="noopener">Iowa Environmental Mesonet</a> · cross-check with <a href="https://www.pagasa.dost.gov.ph/weather/heat-index" target="_blank" rel="noopener">PAGASA</a>.</p>
+      </details>
     </div>
   </div>
-</div>
 
 <div class="scrim" id="scrim"></div>
-
 <div class="sheet" id="sheetManual" role="dialog" aria-label="Enter a reading">
   <button class="grab" aria-label="Close"></button>
   <h3>Enter a thermometer reading</h3>
@@ -381,7 +420,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 var S={get:function(k,d){try{var v=localStorage.getItem("alab."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("alab."+k,JSON.stringify(v))}catch(e){}}};
 var conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
 var autoSaver=!!(conn&&(conn.saveData||/(^|-)2g/.test(conn.effectiveType||"")));
-var cfg=Object.assign({relay:"alab-relay.agnor-lrmc.workers.dev",started:false,school:"",schoolId:"",useGps:true,lat:null,lon:null,place:"",wake:false,alerts:true,room:"",saver:autoSaver},S.get("cfg",{}));
+var cfg=Object.assign({relay:"",started:false,school:"",schoolId:"",useGps:true,lat:null,lon:null,place:"",wake:false,alerts:true,room:"",saver:autoSaver},S.get("cfg",{}));
 var readings=S.get("readings",[]);
 var model=S.get("model",null), obsList=[], pos=null, placeName=S.get("placeName",""), geoAt=null;
 var calibs=S.get("calibs",[]);   // [{date,dT,dTd,room,at}]
@@ -701,7 +740,7 @@ function triangulate(){
   var raw=baseNow(false), st=stationNow(), legs=[], rows={}, room=!!cal, pgs=pagasaNow();
   // Reference leg = the independent outdoor check. Priority: measured weather stations →
   // PAGASA forecast (entered from iHeatMAP) → ECMWF alone (the model PAGASA's iHeatMAP is built on).
-  var ref=null, mdRaw=raw, mdLabel="Weather models ("+(model&&model.cur?model.cur.n:0)+")";
+  var ref=null, mdRaw=raw, mdLabel="Forecasts ("+(model&&model.cur?model.cur.n:0)+" weather models)";
   var hiShift=function(){ if(!room||!raw) return 0; var v=shiftToRoom(raw.t,raw.td,cal); return roomHI(v.t,rhFrom(v.t,v.td)).exact-outdoorHI(raw.t,raw.rh).exact; };
   if(st){ var vs=shiftToRoom(st.t,st.td,cal), rs=rhFrom(vs.t,vs.td), r2=room?roomHI(vs.t,rs):outdoorHI(vs.t,rs);
     ref={k:"station",name:"Station",label:"Weather station"+(st.n>1?"s ("+st.n+")":""),detail:st.names.join(", ")+" · "+Math.round(st.nearest.d)+" km · measured "+Math.round(st.ageMin)+" min ago"+(room?" · room-adjusted":" · outdoor"),t:vs.t,rh:rs,exact:r2.exact,hi:r2.hi,w:0.3*st.w,outHI:outdoorHI(st.t,st.rh),measured:true}; }
@@ -712,7 +751,7 @@ function triangulate(){
     if(ec&&others.length>=2){ var c2=consensus(others.map(function(m){return [m.t,m.rh];}));
       var etd=Math.min(ec.t,dew(ec.t,ec.rh)), ve=shiftToRoom(ec.t,etd,cal), re=rhFrom(ve.t,ve.td), r4=room?roomHI(ve.t,re):outdoorHI(ve.t,re);
       ref={k:"ecmwf",name:"ECMWF",label:"ECMWF (PAGASA's forecast model)",detail:"no weather station within 120 km"+(room?" · room-adjusted":" · outdoor"),t:ve.t,rh:re,exact:r4.exact,hi:r4.hi,w:0.25,outHI:outdoorHI(ec.t,ec.rh)};
-      mdRaw={t:c2.t,td:c2.td,rh:rhFrom(c2.t,c2.td)}; mdLabel="Other weather models ("+others.length+")"; }
+      mdRaw={t:c2.t,td:c2.td,rh:rhFrom(c2.t,c2.td)}; mdLabel="Other forecasts ("+others.length+" weather models)"; }
   }
   // 1) Outdoor check (unadjusted values, independent sources)
   var refO=ref?ref.outHI:null, mdO=mdRaw?outdoorHI(mdRaw.t,mdRaw.rh):null;
@@ -759,7 +798,7 @@ function renderTri(c){
     var bar=l.derived?'':'<div class="wb" title="weight '+Math.round((l.share||0)*100)+'%"><i style="width:'+Math.round((l.share||0)*100)+'%"></i></div>';
     return '<div class="leg'+(l.derived?' off':'')+'">'+ic+'<div class="lt"><b>'+esc(l.label)+'</b><small>'+esc(l.detail)+'</small></div><div class="lv"><b>'+l.hi+'°</b><span class="pill '+l.level+'">'+LV[l.level].name+'</span></div>'+bar+'</div>';
   };
-  var h='<h4>Triangulated decision · '+T.nsrc+' independent source'+(T.nsrc===1?'':'s')+' · bar = weight</h4>';
+  var h='<h4>How the number was decided · '+T.nsrc+' source'+(T.nsrc===1?'':'s')+' · bar = how much each counts</h4>';
   h+=R["class"]?row("class",R["class"]):row("class",null,["Classroom thermometer","No reading in the last 2 h",'<button onclick="openReading()">Add reading</button>']);
   h+=R.ref?row(R.ref.k,R.ref):row("station",null,["Weather station",(SRCSTAT.stations&&SRCSTAT.stations.msg)||"none within 120 km",'<button onclick="openPagasa()">Add PAGASA</button>']);
   h+=R.models?row("models",R.models):row("models",null,["Weather models","waiting for data"]);
@@ -893,7 +932,7 @@ function render(){
     lastLevel=l; S.set("lastLevel",l); S.set("source",source);
   }
   var q=quality(); $("#accBtn").dataset.q=q.q; $("#accText").textContent=q.text; renderStatus();
-  renderTri(c); renderHours(c);
+  renderTri(c); renderHours(c); renderToday(c);
   var today=dkey(new Date()); $("#logCount").textContent=readings.filter(function(r){return r.date===today;}).length;
 }
 function renderHours(c){
@@ -915,6 +954,39 @@ function renderHours(c){
     var ok=cls.filter(function(r){return r.hi<=32;}).map(function(r){return hh(r.hr);});
     $("#hourInfo").innerHTML=pk?"Peak <b>"+pk.hi+" °C at "+hh(pk.hr)+"</b> ("+LV[pk.l].name+")."+(ok.length&&ok.length<cls.length?" Hinay or cooler at: "+ok.join(", ")+".":"")+(cal?" <i>(classroom estimate)</i>":""):""; }
 }
+
+
+/* ========== Today's decision: trust line + DM 064 reading checklist ========== */
+var SLOTS=[{k:"0800H",n:"8:00 AM",m:480,w:60},{k:"1200H",n:"12:00 NN",m:720,w:45},{k:"1400H",n:"2:00 PM",m:840,w:45}];
+function renderToday(c){
+  var today=dkey(new Date()), mine=readings.filter(function(r){return r.date===today&&r.src==="manual";}), d=new Date(), nowM=d.getHours()*60+d.getMinutes();
+  $("#slots").innerHTML=SLOTS.map(function(s){
+    var rs=mine.filter(function(r){return r.slot===s.k;}).sort(function(a,b){return b.hi-a.hi;}), r=rs[0];
+    if(r) return '<button class="slot done '+r.level+'" data-k="'+s.k+'" aria-label="'+s.n+': heat index '+r.hi+', '+LV[r.level].name+'"><span class="t">'+s.n+'</span><span class="v">'+r.hi+'°</span><span class="s">'+LV[r.level].name+(rs.length>1?" · "+rs.length+" rooms":"")+'</span></button>';
+    var st=nowM<s.m-s.w?"later":nowM<=s.m+s.w?"due":"missed";
+    return '<button class="slot '+st+'" data-k="'+s.k+'" aria-label="'+s.n+': '+(st==="due"?"reading due now":st==="later"?"later today":"no reading")+'"><span class="t">'+s.n+'</span><span class="v">'+(st==="due"?"Now":"–")+'</span><span class="s">'+(st==="due"?"Reading due":st==="later"?"Later":"No reading")+'</span></button>';
+  }).join("");
+  $$("#slots .slot").forEach(function(b){ b.onclick=function(){ if(b.classList.contains("done")){openLog();} else openReading(); }; });
+  var other=mine.filter(function(r){return r.slot==="Other";}).length, done=SLOTS.filter(function(s){return mine.some(function(r){return r.slot===s.k;});}).length;
+  $("#slotNote").textContent=(done===3?"All three readings done today. ":"")+(other?other+" more reading"+(other>1?"s":"")+" at other times. ":"")+"Take readings in the classroom, in shade, at about 1.5 m height, away from walls and people.";
+  // one plain-language line about where the number came from
+  var t=null; try{ t=triangulate(); }catch(e){}
+  var k="wait", txt="Checking the sources…";
+  if(c){
+    var th=mine.filter(function(r){return Date.now()-r.ts<=2*3600e3;}).sort(function(a,b){return b.ts-a.ts;})[0];
+    if(c.src==="manual"||th) { k=t&&t.verified===false?"warn":"good"; txt="Based on your classroom thermometer ("+(th?th.time+(th.room?", "+th.room:""):"just now")+")"+(t&&t.verified?" · matches the outdoor weather":t&&t.verified===false?" · the outdoor weather differs, so the reading is used":""); }
+    else if(c.src==="outdoor"){ k="warn"; txt="Outdoor heat only · classrooms are often hotter. Add a classroom reading."; }
+    else if(t&&t.verified){ k="good"; txt="Based on outdoor weather · weather stations and forecasts agree. No classroom reading yet."; }
+    else if(t&&t.nsrc>=2){ k="warn"; txt="Based on outdoor weather · weather stations and forecasts differ. Add a classroom reading to be sure."; }
+    else { k="warn"; txt="Based on forecasts only · no weather station nearby. Add a classroom reading."; }
+  }
+  $("#trust").dataset.k=k; $("#trustTxt").textContent=txt;
+}
+function openLog(){ var b=$("#openLog"); if(b) b.click(); }
+$("#addReadingBtn").onclick=function(){ openReading(); };
+$("#trust").onclick=function(){ var d=$("#details"); d.open=true; try{S.set("details",true);}catch(e){} setTimeout(function(){ d.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}); },30); };
+(function(){ var d=$("#details"), saved=S.get("details",null); d.open=saved==null?matchMedia("(min-width: 900px)").matches:!!saved;
+  d.addEventListener("toggle",function(){ S.set("details",d.open); }); })();
 
 /* ========== Alerts, wake lock ========== */
 function alertUp(l,hi){
